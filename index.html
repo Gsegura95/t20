@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Test 20 Full Exam</title>
+  <style>
+    body {
+      background: #0a1830;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      background: #102447;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 0 18px rgba(0,0,0,0.35);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .sub {
+      text-align: center;
+      color: #c8d8ff;
+      margin-bottom: 28px;
+      font-size: 15px;
+    }
+
+    .question {
+      background: #142b54;
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .question p {
+      margin: 0 0 12px 0;
+      font-weight: bold;
+      line-height: 1.4;
+    }
+
+    label {
+      display: block;
+      margin: 8px 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    label:hover {
+      background: #1b3a70;
+    }
+
+    input[type="radio"] {
+      margin-right: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 17px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      background: #4ea1ff;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #3a8ceb;
+    }
+
+    #result {
+      margin-top: 28px;
+      padding: 18px;
+      background: #0d203f;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .correct {
+      color: #81f7a8;
+      font-weight: bold;
+    }
+
+    .wrong {
+      color: #ff8c8c;
+      font-weight: bold;
+    }
+
+    .missed-item {
+      background: #13294d;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+
+    .score-line {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .small {
+      color: #d8e5ff;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Test 20 - Full Exam</h1>
+    <div class="sub">Choose the best answer for each question.</div>
+
+    <form id="quizForm"></form>
+
+    <button onclick="submitQuiz()">Final Submit</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "1. Any substance officially recognized in the U.S. to diagnose, cure, or prevent disease.",
+        options: ["Contraband", "Drug", "Controlled Substance", "Immediate Precursor"],
+        answer: "Drug"
+      },
+      {
+        q: "2. Any illegal or prohibited item, especially drugs.",
+        options: ["Designer Drugs", "Contraband", "Drug Paraphernalia", "Hallucinogens"],
+        answer: "Contraband"
+      },
+      {
+        q: "3. Any drug, substance, or precursor included in Schedules I–V.",
+        options: ["Controlled Substance", "Immediate Precursor", "Narcotic", "Drug"],
+        answer: "Controlled Substance"
+      },
+      {
+        q: "4. Principal ingredient used to manufacture a drug.",
+        options: ["Depressant", "Immediate Precursor", "Controlled Substance", "Contraband"],
+        answer: "Immediate Precursor"
+      },
+      {
+        q: "5. Drugs made to mimic controlled substances.",
+        options: ["Designer Drugs", "Schedule IV Drugs", "Hallucinogens", "Precursors"],
+        answer: "Designer Drugs"
+      },
+      {
+        q: "6. The Pennsylvania official who controls Schedules I–V and may add substances.",
+        options: ["Attorney General", "Secretary of Health", "DEA Administrator", "Governor"],
+        answer: "Secretary of Health"
+      },
+      {
+        q: "7. The five classes of controlled substances.",
+        options: [
+          "Cannabis, Narcotics, Stimulants, Depressants, Hallucinogens",
+          "Alcohol, Tobacco, Narcotics, Sedatives, Steroids",
+          "Cannabis, Opiates, Inhalants, Sedatives, Stimulants",
+          "Narcotics, Steroids, Alcohol, Hallucinogens, Opioids"
+        ],
+        answer: "Cannabis, Narcotics, Stimulants, Depressants, Hallucinogens"
+      },
+      {
+        q: "8. Schedule with high abuse potential and no medical use.",
+        options: ["Schedule III", "Schedule I", "Schedule II", "Schedule IV"],
+        answer: "Schedule I"
+      },
+      {
+        q: "9. Schedule with high abuse potential but restricted medical use.",
+        options: ["Schedule II", "Schedule I", "Schedule III", "Schedule IV"],
+        answer: "Schedule II"
+      },
+      {
+        q: "10. Schedule with moderate abuse potential.",
+        options: ["Schedule IV", "Schedule III", "Schedule II", "Schedule I"],
+        answer: "Schedule III"
+      },
+      {
+        q: "11. Schedule with lower abuse potential.",
+        options: ["Schedule I", "Schedule IV", "Schedule III", "Schedule II"],
+        answer: "Schedule IV"
+      },
+      {
+        q: "12. A small amount of marijuana.",
+        options: ["50g or 10g hashish", "30g or 8g hashish", "25g or 5g hashish", "28g or 7g hashish"],
+        answer: "30g or 8g hashish"
+      },
+      {
+        q: "13. The only legal methamphetamine product listed in the guide.",
+        options: ["Ritalin", "Methadose", "Desoxyn", "Adderall"],
+        answer: "Desoxyn"
+      },
+      {
+        q: "14. Main ingredient in marijuana.",
+        options: ["PCP", "THC", "GHB", "LSD"],
+        answer: "THC"
+      },
+      {
+        q: "15. Most used illicit drug.",
+        options: ["Heroin", "Marijuana", "Cocaine", "Methamphetamine"],
+        answer: "Marijuana"
+      },
+      {
+        q: "16. Schedule I narcotic derived from morphine and often sold in glassine packets stamped with logos.",
+        options: ["Fentanyl", "Heroin", "Methadone", "Cocaine"],
+        answer: "Heroin"
+      },
+      {
+        q: "17. Drug described as 100× stronger than morphine and 50× stronger than heroin.",
+        options: ["Methamphetamine", "Fentanyl", "Rohypnol", "K2/Spice"],
+        answer: "Fentanyl"
+      },
+      {
+        q: "18. Nickname 'China White.'",
+        options: ["Fentanyl", "Cocaine", "Heroin", "GHB"],
+        answer: "Fentanyl"
+      },
+      {
+        q: "19. Schedule II stimulant that is snorted, gets a person high in about 3 minutes, and lasts 20–30 minutes.",
+        options: ["Methamphetamine", "Cocaine", "Khat", "PCP"],
+        answer: "Cocaine"
+      },
+      {
+        q: "20. Schedule II stimulant whose most common use is smoked or injected.",
+        options: ["Methamphetamine", "Cocaine", "Rohypnol", "Suboxone"],
+        answer: "Methamphetamine"
+      },
+      {
+        q: "21. Evergreen shrub chewed like tobacco for a stimulant effect.",
+        options: ["Peyote", "Khat", "Psilocybin", "GHB"],
+        answer: "Khat"
+      },
+      {
+        q: "22. Drug used in sexual assaults that puts people in a deep sleep.",
+        options: ["Rohypnol", "GHB", "Ketamine", "Methadone"],
+        answer: "GHB"
+      },
+      {
+        q: "23. Schedule IV date-rape drug.",
+        options: ["Rohypnol", "Ecstasy", "PCP", "Barbiturates"],
+        answer: "Rohypnol"
+      },
+      {
+        q: "24. Group that includes LSD, PCP, and Ketamine.",
+        options: ["Narcotics", "Hallucinogens", "Depressants", "Stimulants"],
+        answer: "Hallucinogens"
+      },
+      {
+        q: "25. Hallucinogen also known as angel dust.",
+        options: ["LSD", "PCP", "Ketamine", "Psilocybin"],
+        answer: "PCP"
+      },
+      {
+        q: "26. Drug often sold in jars with mint leaves.",
+        options: ["Cocaine", "PCP", "Heroin", "GHB"],
+        answer: "PCP"
+      },
+      {
+        q: "27. Synthetic cannabinoid known as 'fake weed.'",
+        options: ["Ecstasy", "K2/Spice", "Methadone", "Peyote"],
+        answer: "K2/Spice"
+      },
+      {
+        q: "28. Drug used to treat addiction.",
+        options: ["Methadone", "Rohypnol", "Khat", "LSD"],
+        answer: "Methadone"
+      },
+      {
+        q: "29. Illegal operation with equipment and chemicals capable of producing drugs.",
+        options: ["Drug Stash House", "Clandestine Lab", "Distribution Hub", "Chemical Mill"],
+        answer: "Clandestine Lab"
+      },
+      {
+        q: "30. Felony grade when a lab is within 1,000 ft of a school or 250 ft of a playground/rec center.",
+        options: ["Misdemeanor I", "Felony I", "Felony II", "Misdemeanor III"],
+        answer: "Felony I"
+      },
+      {
+        q: "31. Common lab locations named in the guide.",
+        options: [
+          "Hotels, basements, sheds, farms",
+          "Cars, barns, storage units, abandoned buildings",
+          "Garages, parks, offices, schools",
+          "Trailers, motels, clubs, row homes"
+        ],
+        answer: "Cars, barns, storage units, abandoned buildings"
+      },
+      {
+        q: "32. Indicators of labs listed in the study guide.",
+        options: [
+          "Open doors, loud music, no trash",
+          "Covered windows, unusual ventilation, excessive trash",
+          "Armed guards, cameras, bright lighting",
+          "Broken locks, empty shelves, wet floors"
+        ],
+        answer: "Covered windows, unusual ventilation, excessive trash"
+      },
+      {
+        q: "33. Meth cooking methods listed in the guide.",
+        options: [
+          "One Pot, Birch, Red P",
+          "Birch, Wet Cook, Dry Cook",
+          "Red P, Cold Mix, Shake Burn",
+          "One Pot, Steam Cook, Birch"
+        ],
+        answer: "One Pot, Birch, Red P"
+      },
+      {
+        q: "34. Most common meth cooking method.",
+        options: ["Red P", "Birch", "One Pot", "Glass Batch"],
+        answer: "One Pot"
+      },
+      {
+        q: "35. Method associated with the hazard of anhydrous ammonia causing burns and lung/life-threatening damage.",
+        options: ["Birch Method", "One Pot", "Red P", "Clandestine Reduction"],
+        answer: "Birch Method"
+      },
+      {
+        q: "36. Training officers must receive before collecting evidence from a lab scene.",
+        options: ["DEA certification", "OSHA training", "Hazmat badge approval", "State chemist clearance"],
+        answer: "OSHA training"
+      },
+      {
+        q: "37. Rule for responding to a suspected lab.",
+        options: ["Enter quickly and secure chemicals", "Turn lights on for visibility", "Don’t enter", "Shut off water immediately"],
+        answer: "Don’t enter"
+      },
+      {
+        q: "38. Another rule for responding to a suspected lab.",
+        options: ["Don’t touch/smell", "Collect paraphernalia first", "Turn devices off", "Open windows immediately"],
+        answer: "Don’t touch/smell"
+      },
+      {
+        q: "39. Another rule for responding to a suspected lab.",
+        options: ["Don’t turn lights or devices on/off", "Shut off water", "Take photos with flash", "Move chemicals away from heat"],
+        answer: "Don’t turn lights or devices on/off"
+      },
+      {
+        q: "40. Another rule for responding to a suspected lab.",
+        options: ["Secure the plumbing", "Don’t shut off water", "Flush chemical containers", "Turn off the breaker"],
+        answer: "Don’t shut off water"
+      },
+      {
+        q: "41. Sequence of the meth binge cycle.",
+        options: [
+          "Rush → High → Binge → Tweaking → Crash",
+          "High → Rush → Crash → Tweaking → Binge",
+          "Rush → Crash → Tweaking → High → Binge",
+          "Binge → Rush → High → Crash → Tweaking"
+        ],
+        answer: "Rush → High → Binge → Tweaking → Crash"
+      },
+      {
+        q: "42. Most dangerous phase of the meth binge cycle.",
+        options: ["Rush", "Tweaking", "Crash", "High"],
+        answer: "Tweaking"
+      },
+      {
+        q: "43. Type of dependence involving prevention of withdrawal.",
+        options: ["Psychological Dependence", "Physical Dependence", "Behavioral Dependence", "Chronic Addiction"],
+        answer: "Physical Dependence"
+      },
+      {
+        q: "44. Type of dependence involving cravings or a perceived 'need.'",
+        options: ["Psychological Dependence", "Physical Dependence", "Chemical Withdrawal", "Tolerance"],
+        answer: "Psychological Dependence"
+      },
+      {
+        q: "45. Items such as syringes, scales, bongs, vials, and pipes.",
+        options: ["Contraband", "Drug Paraphernalia", "Immediate Precursors", "Controlled Materials"],
+        answer: "Drug Paraphernalia"
+      },
+      {
+        q: "46. Process that must be conducted in a lab by a qualified chemist.",
+        options: ["Chemical screening", "Final Drug Analysis", "Probable cause review", "Field purity test"],
+        answer: "Final Drug Analysis"
+      },
+      {
+        q: "47. Substance class that includes heroin.",
+        options: ["Hallucinogens", "Narcotics", "Depressants", "Stimulants"],
+        answer: "Narcotics"
+      },
+      {
+        q: "48. Schedule III examples listed in the guide.",
+        options: [
+          "Suboxone, Ketamine, Anabolic Steroids",
+          "Cocaine, Methamphetamine, PCP",
+          "Benzodiazepines, Rohypnol, GHB",
+          "Heroin, LSD, Psilocybin"
+        ],
+        answer: "Suboxone, Ketamine, Anabolic Steroids"
+      },
+      {
+        q: "49. Schedule IV examples listed in the guide.",
+        options: [
+          "Methadone, Barbiturates",
+          "Benzodiazepines, Rohypnol",
+          "Ketamine, Cocaine",
+          "Heroin, Marijuana"
+        ],
+        answer: "Benzodiazepines, Rohypnol"
+      },
+      {
+        q: "50. Schedule II examples listed in the guide.",
+        options: [
+          "Morphine, Hydrocodone, Oxycodone, Methadone, Cocaine, Methamphetamine, PCP, Barbiturates",
+          "Suboxone, Ketamine, Anabolic Steroids",
+          "Heroin, LSD, Marijuana, Psilocybin, Ecstasy, Peyote, GHB",
+          "Benzodiazepines, Rohypnol"
+        ],
+        answer: "Morphine, Hydrocodone, Oxycodone, Methadone, Cocaine, Methamphetamine, PCP, Barbiturates"
+      },
+      {
+        q: "51. Schedule I examples listed in the guide.",
+        options: [
+          "Heroin, LSD, Marijuana, Psilocybin, Ecstasy, Peyote, GHB",
+          "Morphine, Oxycodone, Cocaine, PCP",
+          "Suboxone, Ketamine, Steroids",
+          "Rohypnol, Benzodiazepines"
+        ],
+        answer: "Heroin, LSD, Marijuana, Psilocybin, Ecstasy, Peyote, GHB"
+      },
+      {
+        q: "52. Pennsylvania Synthetic Drug Abuse Prevention Act banned this number of chemicals used for bath salts.",
+        options: ["18", "20", "26", "32"],
+        answer: "26"
+      },
+      {
+        q: "53. Immediate precursor example given in the guide.",
+        options: ["Pseudoephedrine → Meth", "THC → Marijuana", "Morphine → Cocaine", "PCP → Ketamine"],
+        answer: "Pseudoephedrine → Meth"
+      },
+      {
+        q: "54. Alcohol misuse is linked to about this percentage of homicides, suicides, and drownings.",
+        options: ["25%", "40%", "50%", "60%"],
+        answer: "50%"
+      },
+      {
+        q: "55. Which choice contains a correct reason people use drugs according to the guide?",
+        options: ["Experimentation", "Improved memory only", "To raise oxygen levels", "For legal compliance"],
+        answer: "Experimentation"
+      },
+      {
+        q: "56. Which choice contains another correct reason people use drugs according to the guide?",
+        options: ["Treatment", "To avoid sleep forever", "Traffic court preparation", "Academic testing only"],
+        answer: "Treatment"
+      },
+      {
+        q: "57. Which choice contains another correct reason people use drugs according to the guide?",
+        options: ["Stress/pain relief", "Weapon concealment", "Driving endurance", "Fitness certification"],
+        answer: "Stress/pain relief"
+      },
+      {
+        q: "58. Which choice contains another correct reason people use drugs according to the guide?",
+        options: ["Peer pressure", "To decrease all emotions permanently", "Evidence storage", "Scene preservation"],
+        answer: "Peer pressure"
+      },
+      {
+        q: "59. Which choice contains another correct reason people use drugs according to the guide?",
+        options: ["Religious/sexual/mystical experiences", "Only to improve handwriting", "To pass field sobriety tests", "Only for school attendance"],
+        answer: "Religious/sexual/mystical experiences"
+      }
+    ];
+
+    function shuffle(array) {
+      let arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    const quizForm = document.getElementById("quizForm");
+
+    questions.forEach((item, index) => {
+      const div = document.createElement("div");
+      div.className = "question";
+
+      const p = document.createElement("p");
+      p.textContent = item.q;
+      div.appendChild(p);
+
+      const shuffledOptions = shuffle(item.options);
+      item.shuffledOptions = shuffledOptions;
+
+      shuffledOptions.forEach(option => {
+        const label = document.createElement("label");
+        label.innerHTML = `<input type="radio" name="q${index}" value="${option}"> ${option}`;
+        div.appendChild(label);
+      });
+
+      quizForm.appendChild(div);
+    });
+
+    function submitQuiz() {
+      let score = 0;
+      let missed = [];
+
+      questions.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (selected && selected.value === item.answer) {
+          score++;
+        } else {
+          missed.push({
+            number: index + 1,
+            question: item.q,
+            correct: item.answer,
+            chosen: selected ? selected.value : "No answer selected"
+          });
+        }
+      });
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.style.display = "block";
+
+      let percent = ((score / questions.length) * 100).toFixed(1);
+
+      let html = `
+        <div class="score-line">Score: ${score}/${questions.length} (${percent}%)</div>
+        <div class="small">Missed questions are shown below.</div>
+      `;
+
+      if (missed.length === 0) {
+        html += `<p class="correct">Perfect score. You got everything right.</p>`;
+      } else {
+        missed.forEach(item => {
+          html += `
+            <div class="missed-item">
+              <div class="wrong">Question ${item.number}</div>
+              <div><strong>Question:</strong> ${item.question}</div>
+              <div><strong>Your answer:</strong> ${item.chosen}</div>
+              <div><strong>Correct answer:</strong> <span class="correct">${item.correct}</span></div>
+            </div>
+          `;
+        });
+      }
+
+      resultDiv.innerHTML = html;
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
